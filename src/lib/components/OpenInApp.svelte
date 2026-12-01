@@ -1,6 +1,7 @@
 <script lang="ts">
   import { page } from "$app/stores";
-  import { APP_STORE_ID, APP_STORE_URL, appUrlFor, googlePlayUrl } from "$lib/links";
+  import { APP_STORE_ID, appUrlFor } from "$lib/links";
+  import StoreBadges from "$lib/components/StoreBadges.svelte";
   import InfoLayout from "$lib/components/InfoLayout.svelte";
 
   // Where a link shared from the app lands when the app did not take it: no
@@ -35,9 +36,8 @@
       <h2>Get Readimus</h2>
       <p>Log what you read, save notes and reviews, and build lists of your own.</p>
       <div class="actions">
-        <a class="button button-primary" href={APP_STORE_URL}>Download on the App Store</a>
         <!-- The placement keeps the referrer these pages have always sent. -->
-        <a class="button button-primary" href={googlePlayUrl(subject)}>Get it on Google Play</a>
+        <StoreBadges placement={subject} />
       </div>
     </section>
     <section class="card">

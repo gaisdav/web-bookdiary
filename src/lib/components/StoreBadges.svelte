@@ -1,0 +1,22 @@
+<script lang="ts">
+  import { APP_STORE_URL, googlePlayUrl } from "$lib/links";
+
+  /** Where the badges sit; tags the Google Play install referrer. */
+  export let placement: string;
+
+  // Official badges, unmodified (Apple and Google forbid recreating them).
+  // Both are drawn edge to edge, so equal heights line them up.
+</script>
+
+<a class="badge" href={APP_STORE_URL}>
+  <img src="/badges/app-store.svg" alt="Download on the App Store" width="144" height="48" />
+</a>
+<a class="badge" href={googlePlayUrl(placement)}>
+  <img src="/badges/google-play.svg" alt="Get it on Google Play" width="162" height="48" />
+</a>
+
+<style>
+  .badge { display: inline-block; border-radius: 9px; line-height: 0; transition: opacity var(--timing-fast) ease; }
+  .badge:hover { opacity: 0.85; }
+  .badge img { display: block; width: auto; height: 48px; }
+</style>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import Footer from "$lib/components/Footer.svelte";
   import SiteHeader from "$lib/components/SiteHeader.svelte";
-  import { APP_STORE_URL, googlePlayUrl } from "$lib/links";
+  import StoreBadges from "$lib/components/StoreBadges.svelte";
 </script>
 
 <svelte:head>
@@ -29,14 +29,7 @@
         readers.
       </p>
       <div class="store-actions" role="group" aria-label="App availability">
-        <a class="store-button" href={APP_STORE_URL}>
-          <small>Download on the</small>
-          App Store
-        </a>
-        <a class="store-button" href={googlePlayUrl("hero")}>
-          <small>Available on</small>
-          Google Play
-        </a>
+        <StoreBadges placement="hero" />
       </div>
     </div>
 
@@ -138,14 +131,7 @@
     <h2>Your books deserve more than a list.</h2>
     <p>Available now on iOS and Android.</p>
     <div class="store-actions centered" role="group" aria-label="App availability">
-      <a class="store-button" href={APP_STORE_URL}>
-        <small>Download on the</small>
-        App Store
-      </a>
-      <a class="store-button" href={googlePlayUrl("cta")}>
-        <small>Available on</small>
-        Google Play
-      </a>
+      <StoreBadges placement="cta" />
     </div>
   </section>
 </main>
@@ -203,35 +189,6 @@
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 38px;
-  }
-
-  .store-button {
-    display: grid;
-    min-width: 208px;
-    padding: 12px 18px;
-    border: 1px solid var(--primary-dark);
-    border-radius: 14px;
-    background: var(--primary-dark);
-    color: white;
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.25;
-    text-decoration: none;
-    box-shadow: var(--shadow-sm);
-  }
-
-  a.store-button {
-    transition: background var(--timing-fast) ease;
-  }
-
-  a.store-button:hover {
-    background: #005866;
-  }
-
-  .store-button small {
-    font-size: 0.64rem;
-    font-weight: 500;
-    opacity: 0.84;
   }
 
   .hero-product {
@@ -544,11 +501,6 @@
 
     .hero-description {
       margin-top: 18px;
-    }
-
-    .store-button {
-      width: 100%;
-      text-align: left;
     }
 
     .hero-product {

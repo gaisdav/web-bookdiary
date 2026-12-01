@@ -15,6 +15,8 @@ export const SITE_ORIGIN = `https://${SITE_HOST}`;
 /** Pages of this site. Paths only; the origin is added where one is needed. */
 export const ROUTES = {
 	home: '/',
+	/** Short link that sends a phone to its own store; see src/routes/app. */
+	app: '/app',
 	features: '/#features',
 	support: '/support',
 	deleteAccount: '/delete-account',
@@ -54,6 +56,33 @@ export const APP_STORE_ID = '6770324194';
 
 /** No storefront in the path, so Apple sends each visitor to their own country's store. */
 export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
+
+/**
+ * Provider token for App Store campaign links (App Store Connect → App
+ * Analytics → Campaigns: the `pt=` value of a generated link). Until it is set,
+ * App Store links go out untagged; Apple ignores `ct` without it.
+ */
+const APP_STORE_PROVIDER_TOKEN: string | null = null;
+
+/**
+ * App Store URL tagged with a campaign, so App Analytics attributes installs
+ * to it. `campaign` works like Google Play's `placement`.
+ */
+export function appStoreUrl(campaign: string): string {
+	if (!APP_STORE_PROVIDER_TOKEN) return APP_STORE_URL;
+	const query = new URLSearchParams({ pt: APP_STORE_PROVIDER_TOKEN, ct: campaign, mt: '8' });
+	return `${APP_STORE_URL}?${query}`;
+}
+
+/**
+ * Cleans a campaign label that came from a URL (`/app?src=…`) before it goes
+ * into a store link: lowercase letters, digits, `-` and `_`, 40 characters at
+ * most. Anything else falls back to `fallback`.
+ */
+export function campaignLabel(raw: string | null, fallback: string): string {
+	const label = (raw ?? '').trim().toLowerCase();
+	return /^[a-z0-9_-]{1,40}$/.test(label) ? label : fallback;
+}
 
 /**
  * Google Play listing URL tagged with an install referrer, so Play Console

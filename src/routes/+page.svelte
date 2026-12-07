@@ -1,7 +1,17 @@
 <script lang="ts">
+  import { onMount } from "svelte";
   import Footer from "$lib/components/Footer.svelte";
   import SiteHeader from "$lib/components/SiteHeader.svelte";
   import StoreBadges from "$lib/components/StoreBadges.svelte";
+  import { sourceLabel } from "$lib/links";
+
+  // `/?src=instagram` is handed on to the store links. Read on mount: the page
+  // is prerendered, so the query is only known in the browser.
+  let source: string | null = null;
+
+  onMount(() => {
+    source = sourceLabel(location.search);
+  });
 </script>
 
 <svelte:head>
@@ -29,7 +39,7 @@
         readers.
       </p>
       <div class="store-actions" role="group" aria-label="App availability">
-        <StoreBadges placement="hero" />
+        <StoreBadges placement="hero" {source} />
       </div>
     </div>
 
@@ -131,7 +141,7 @@
     <h2>Your books deserve more than a list.</h2>
     <p>Available now on iOS and Android.</p>
     <div class="store-actions centered" role="group" aria-label="App availability">
-      <StoreBadges placement="cta" />
+      <StoreBadges placement="cta" {source} />
     </div>
   </section>
 </main>

@@ -211,7 +211,7 @@
 		<p class="aside">
 			On a computer? Open Readimus on your phone instead. Don’t have it there yet?
 			<a href={APP_STORE_URL}>Get it on the App Store</a> or
-			<a href={googlePlayUrl('email-verified')}>Google Play</a>.
+			<a href={googlePlayUrl({ placement: 'email-verified' })}>Google Play</a>.
 		</p>
 	{:else if status === 'halfway'}
 		<section class="card">

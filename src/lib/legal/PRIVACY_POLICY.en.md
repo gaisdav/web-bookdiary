@@ -1,7 +1,7 @@
 # Readimus Privacy Policy
 
 Effective date: 5 October 2026
-Last updated: 18 November 2026
+Last updated: 7 December 2026
 
 This Privacy Policy explains what personal data Readimus collects and uses, why
 we process it, who may receive it, and what rights users have.
@@ -108,8 +108,10 @@ install the application (it is not linked to your account, and it changes when
 you reinstall the application or delete your account); events that describe what
 you do in the application, such as which screens you open, that you added a book
 or changed a reading status, or that you opened the application; whether you are
-using guest mode; the application language; and the application version and
-platform. They do not include your name, email address, username, account
+using guest mode; the application language; the application version and
+platform; and, on Android, where the installation came from: the campaign labels
+of the Google Play link that led to it, which Google Play passes to the
+application. They do not include your name, email address, username, account
 identifier, the text of your notes, reviews, comments or search queries, the
 titles of books, or your IP address. We do not link this data to your account and
 do not use it for advertising. Statistics are sent only from the released

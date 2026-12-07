@@ -9,10 +9,10 @@
   import { onMount } from "svelte";
   import InfoLayout from "$lib/components/InfoLayout.svelte";
   import StoreBadges from "$lib/components/StoreBadges.svelte";
-  import { appStoreUrl, campaignLabel, googlePlayUrl } from "$lib/links";
+  import { appStoreUrl, googlePlayUrl, sourceLabel } from "$lib/links";
 
-  const DEFAULT_CAMPAIGN = "app-link";
-  let campaign = DEFAULT_CAMPAIGN;
+  const PLACEMENT = "app-link";
+  let source: string | null = null;
 
   function detectStore(): "ios" | "android" | null {
     const ua = navigator.userAgent;
@@ -24,11 +24,11 @@
   }
 
   onMount(() => {
-    campaign = campaignLabel(new URLSearchParams(location.search).get("src"), DEFAULT_CAMPAIGN);
+    source = sourceLabel(location.search);
     const store = detectStore();
     // replace(): the back button should not land on this page and bounce again.
-    if (store === "ios") location.replace(appStoreUrl(campaign));
-    else if (store === "android") location.replace(googlePlayUrl(campaign));
+    if (store === "ios") location.replace(appStoreUrl(source ?? PLACEMENT));
+    else if (store === "android") location.replace(googlePlayUrl({ placement: PLACEMENT, source }));
   });
 </script>
 
@@ -44,6 +44,6 @@
   intro="Readimus is on the App Store and Google Play. On a phone this page opens your store by itself; on a computer, pick yours below."
 >
   <div class="actions">
-    <StoreBadges placement={campaign} />
+    <StoreBadges placement={PLACEMENT} {source} />
   </div>
 </InfoLayout>

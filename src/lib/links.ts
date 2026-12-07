@@ -66,7 +66,8 @@ const APP_STORE_PROVIDER_TOKEN: string | null = null;
 
 /**
  * App Store URL tagged with a campaign, so App Analytics attributes installs
- * to it. `campaign` works like Google Play's `placement`.
+ * to it. A campaign is a single label: the source when the visit has one,
+ * otherwise the placement.
  */
 export function appStoreUrl(campaign: string): string {
 	if (!APP_STORE_PROVIDER_TOKEN) return APP_STORE_URL;
@@ -75,24 +76,34 @@ export function appStoreUrl(campaign: string): string {
 }
 
 /**
- * Cleans a campaign label that came from a URL (`/app?src=…`) before it goes
- * into a store link: lowercase letters, digits, `-` and `_`, 40 characters at
- * most. Anything else falls back to `fallback`.
+ * The `?src=…` of a visit (`/?src=instagram`, `/app?src=tiktok`), cleaned before
+ * it goes into a store link: lowercase letters, digits, `-` and `_`, 40
+ * characters at most. Null when there is none or it is anything else.
  */
-export function campaignLabel(raw: string | null, fallback: string): string {
-	const label = (raw ?? '').trim().toLowerCase();
-	return /^[a-z0-9_-]{1,40}$/.test(label) ? label : fallback;
+export function sourceLabel(search: string): string | null {
+	const label = (new URLSearchParams(search).get('src') ?? '').trim().toLowerCase();
+	return /^[a-z0-9_-]{1,40}$/.test(label) ? label : null;
 }
 
 /**
- * Google Play listing URL tagged with an install referrer, so Play Console
- * attributes installs to the site and to the button that sent them.
- * `placement` is where the link sits, e.g. "hero", "header", "book".
+ * Google Play listing URL tagged with an install referrer. `source` is where
+ * the visitor came from (the `?src=` label; the site itself without one) and
+ * `placement` is where the link sits, e.g. "hero", "app-link", "book". Play
+ * Console breaks installs down by `utm_source` and `utm_campaign` only, so the
+ * placement goes into the campaign; `utm_content` repeats it, as older links
+ * carried it there.
  */
-export function googlePlayUrl(placement: string): string {
+export function googlePlayUrl({
+	placement,
+	source
+}: {
+	placement: string;
+	source?: string | null;
+}): string {
 	const referrer = new URLSearchParams({
-		utm_source: SITE_HOST,
+		utm_source: source ?? SITE_HOST,
 		utm_medium: 'web',
+		utm_campaign: placement,
 		utm_content: placement
 	});
 	return `${GOOGLE_PLAY_LISTING}&referrer=${encodeURIComponent(referrer.toString())}`;

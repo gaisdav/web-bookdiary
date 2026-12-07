@@ -55,14 +55,17 @@ const GOOGLE_PLAY_LISTING = 'https://play.google.com/store/apps/details?id=com.a
 export const APP_STORE_ID = '6770324194';
 
 /** No storefront in the path, so Apple sends each visitor to their own country's store. */
-export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
+const APP_STORE_LISTING = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 
 /**
- * Provider token for App Store campaign links (App Store Connect → App
- * Analytics → Campaigns: the `pt=` value of a generated link). Until it is set,
- * App Store links go out untagged; Apple ignores `ct` without it.
+ * Provider token for App Store campaign links: the `pt=` value of a link
+ * generated in App Store Connect → Analytics → Acquisition → Campaigns. One for
+ * all campaigns, and public: every link carries it.
  */
-const APP_STORE_PROVIDER_TOKEN: string | null = null;
+const APP_STORE_PROVIDER_TOKEN = '128891392';
+
+/** The longest campaign token Apple takes. */
+const APP_STORE_CAMPAIGN_MAX = 30;
 
 /**
  * App Store URL tagged with a campaign, so App Analytics attributes installs
@@ -70,9 +73,12 @@ const APP_STORE_PROVIDER_TOKEN: string | null = null;
  * otherwise the placement.
  */
 export function appStoreUrl(campaign: string): string {
-	if (!APP_STORE_PROVIDER_TOKEN) return APP_STORE_URL;
-	const query = new URLSearchParams({ pt: APP_STORE_PROVIDER_TOKEN, ct: campaign, mt: '8' });
-	return `${APP_STORE_URL}?${query}`;
+	const query = new URLSearchParams({
+		pt: APP_STORE_PROVIDER_TOKEN,
+		ct: campaign.slice(0, APP_STORE_CAMPAIGN_MAX),
+		mt: '8'
+	});
+	return `${APP_STORE_LISTING}?${query}`;
 }
 
 /**

@@ -3,7 +3,7 @@
 	import { page } from '$app/stores';
 	import type { EmailOtpType } from '@supabase/supabase-js';
 	import { supabase } from '$lib/supabase';
-	import { APP_LOGIN_URL, APP_OPEN_URL, APP_STORE_URL, ROUTES, googlePlayUrl } from '$lib/links';
+	import { APP_LOGIN_URL, APP_OPEN_URL, ROUTES, appStoreUrl, googlePlayUrl } from '$lib/links';
 	import InfoLayout from '$lib/components/InfoLayout.svelte';
 	import StatusMark from '$lib/components/StatusMark.svelte';
 
@@ -210,7 +210,7 @@
 		</section>
 		<p class="aside">
 			On a computer? Open Readimus on your phone instead. Don’t have it there yet?
-			<a href={APP_STORE_URL}>Get it on the App Store</a> or
+			<a href={appStoreUrl('email-verified')}>Get it on the App Store</a> or
 			<a href={googlePlayUrl({ placement: 'email-verified' })}>Google Play</a>.
 		</p>
 	{:else if status === 'halfway'}

@@ -38,12 +38,13 @@ export function mailtoSupport(subject?: string): string {
 
 // ── Social profiles ─────────────────────────────────────────────────────────
 
-export type SocialId = 'youtube' | 'instagram' | 'tiktok';
+export type SocialId = 'youtube' | 'instagram' | 'threads' | 'tiktok';
 
 /** Shown in the footer, in this order. `id` picks the icon in SocialIcon.svelte. */
 export const SOCIAL_LINKS: ReadonlyArray<{ id: SocialId; label: string; url: string }> = [
 	{ id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@readimus_app' },
 	{ id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/readimus.app' },
+	{ id: 'threads', label: 'Threads', url: 'https://www.threads.com/@readimus.app' },
 	{ id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@readimus.app' }
 ];
 

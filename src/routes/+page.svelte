@@ -3,7 +3,12 @@
   import Footer from "$lib/components/Footer.svelte";
   import SiteHeader from "$lib/components/SiteHeader.svelte";
   import StoreBadges from "$lib/components/StoreBadges.svelte";
-  import { sourceLabel } from "$lib/links";
+  import {
+    APP_STORE_ID,
+    SITE_ORIGIN,
+    SOCIAL_LINKS,
+    sourceLabel,
+  } from "$lib/links";
 
   // `/?src=instagram` is handed on to the store links. Read on mount: the page
   // is prerendered, so the query is only known in the browser.
@@ -12,19 +17,86 @@
   onMount(() => {
     source = sourceLabel(location.search);
   });
+
+  const DESCRIPTION =
+    "Track the books you read, keep a reading journal, build a reading streak and see what your friends read. No ads. For iPhone and Android.";
+
+  // For search engines: what the app is and which profiles are ours. No rating
+  // here until the stores show one.
+  const STRUCTURED_DATA = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_ORIGIN}/#organization`,
+        name: "Readimus",
+        url: `${SITE_ORIGIN}/`,
+        logo: `${SITE_ORIGIN}/icon-512.png`,
+        sameAs: SOCIAL_LINKS.map((social) => social.url),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_ORIGIN}/#website`,
+        name: "Readimus",
+        url: `${SITE_ORIGIN}/`,
+        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+      },
+      {
+        "@type": "MobileApplication",
+        name: "Readimus: Book Tracker",
+        description: DESCRIPTION,
+        url: `${SITE_ORIGIN}/`,
+        image: `${SITE_ORIGIN}/icon-512.png`,
+        applicationCategory: "LifestyleApplication",
+        operatingSystem: "iOS, Android",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        publisher: { "@id": `${SITE_ORIGIN}/#organization` },
+      },
+    ],
+  });
+
+  const FAQ = [
+    {
+      question: "How does the reading tracker work?",
+      answer:
+        "Add a book or a reading habit, then mark each day you read or log the number of pages. Readimus shows your current and best reading streak.",
+    },
+    {
+      question: "Can I use Readimus as a reading journal?",
+      answer:
+        "Yes. Write notes, save quotes, and add photos for any book, then look back at them in a calendar next to your reading history.",
+    },
+    {
+      question: "Is it a book log too?",
+      answer:
+        "Yes. Mark books as Want to Read, Reading, or Read, keep the dates you started and finished them, and sort them into your own lists.",
+    },
+    {
+      question: "Can I keep my reading private?",
+      answer:
+        "Yes. With a private account, only followers you approve can see your books, reviews, and activity.",
+    },
+    {
+      question: "Is Readimus free?",
+      answer:
+        "Readimus is free to download on iPhone and Android, and it has no ads.",
+    },
+  ];
 </script>
 
 <svelte:head>
-  <title>Readimus: Book Tracker — Your reading life in one place</title>
+  <title>Readimus: Book Tracker &amp; Reading Journal App</title>
   <meta
     name="description"
-    content="Readimus is a social reading app to track books, share reviews, and connect with readers. Log what you read, save notes, build lists, and follow friends."
+    content="Track the books you read, keep a reading journal, build a reading streak and see what your friends read. No ads. For iPhone and Android."
   />
-  <meta property="og:title" content="Readimus: Book Tracker" />
+  <meta property="og:title" content="Readimus: Book Tracker &amp; Reading Journal App" />
   <meta
     property="og:description"
-    content="Readimus is a social reading app to track books, share reviews, and connect with readers. Log what you read, save notes, build lists, and follow friends."
+    content="Track the books you read, keep a reading journal, build a reading streak and see what your friends read. No ads. For iPhone and Android."
   />
+  <meta name="apple-itunes-app" content="app-id={APP_STORE_ID}" />
+  {@html `<script type="application/ld+json">${STRUCTURED_DATA}</script>`}
 </svelte:head>
 
 <SiteHeader showName={false} />
@@ -32,11 +104,13 @@
 <main>
   <section class="hero shell">
     <div class="hero-copy">
-      <h1>Readimus</h1>
-      <p class="hero-subtitle">Your reading life in one place.</p>
+      <h1>
+        <span class="wordmark">Readimus</span>
+        <span class="hero-subtitle">Book tracker and reading journal</span>
+      </h1>
       <p class="hero-description">
-        A social reading app to track books, share reviews, and connect with
-        readers.
+        Your reading life in one place. Log the books you read, save your notes,
+        build a reading streak, and see what your friends are reading.
       </p>
       <div class="store-actions" role="group" aria-label="App availability">
         <StoreBadges placement="hero" {source} />
@@ -66,16 +140,16 @@
 
       <div class="features-grid">
         <article class="feature-card feature-neutral">
-          <span class="feature-label">Your library</span>
+          <span class="feature-label">Book tracker</span>
           <h3>Track your books.</h3>
           <p>
-            Organize what you’re reading, what you’ve finished, and what you
-            want to read. Add reading dates, favorites, and personal lists.
+            Keep a reading log of what you’re reading, what you’ve finished, and
+            what you want to read, with dates, favorites, and your own lists.
           </p>
         </article>
 
         <article class="feature-card feature-blue">
-          <span class="feature-label">Your thoughts</span>
+          <span class="feature-label">Reading journal</span>
           <h3>Remember what stayed with you.</h3>
           <p>
             Save notes, quotes, reviews, and reading dates while they’re fresh
@@ -84,11 +158,38 @@
         </article>
 
         <article class="feature-card feature-primary">
+          <span class="feature-label">Reading tracker</span>
+          <h3>Build a reading streak.</h3>
+          <p>
+            Mark the days you read or log your pages, and watch your current and
+            best streak grow.
+          </p>
+        </article>
+
+        <article class="feature-card feature-primary">
+          <span class="feature-label">Reading goals</span>
+          <h3>Plan your reading year.</h3>
+          <p>
+            Pick the books you want to read this year and follow your progress
+            as you finish them.
+          </p>
+        </article>
+
+        <article class="feature-card feature-neutral">
           <span class="feature-label">Your community</span>
           <h3>Discover through other readers.</h3>
           <p>
             Follow readers, explore their lists and reviews, and find books
             through people whose taste you trust.
+          </p>
+        </article>
+
+        <article class="feature-card feature-blue">
+          <span class="feature-label">Year in review</span>
+          <h3>See your year in books.</h3>
+          <p>
+            At the end of the year, look back at everything you read and share
+            it with friends.
           </p>
         </article>
       </div>
@@ -137,6 +238,18 @@
     </div>
   </section>
 
+  <section class="faq shell" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions readers ask.</h2>
+    <dl>
+      {#each FAQ as { question, answer }}
+        <div>
+          <dt>{question}</dt>
+          <dd>{answer}</dd>
+        </div>
+      {/each}
+    </dl>
+  </section>
+
   <section class="final-cta shell">
     <h2>Your books deserve more than a list.</h2>
     <p>Available now on iOS and Android.</p>
@@ -167,6 +280,10 @@
 
   h1 {
     margin: 0;
+  }
+
+  .wordmark {
+    display: block;
     color: var(--primary-dark);
     font-family: var(--font-display);
     font-size: clamp(4.75rem, 9.8vw, 9rem);
@@ -176,10 +293,13 @@
   }
 
   .hero-subtitle {
+    display: block;
     max-width: 690px;
     margin: 42px 0 0;
     color: var(--text);
     font-family: var(--font-editorial);
+    font-weight: 400;
+    letter-spacing: normal;
     font-size: clamp(1.75rem, 3.6vw, 3.6rem);
     line-height: 1.08;
     text-wrap: balance;
@@ -406,6 +526,40 @@
     transform: rotate(-5deg);
   }
 
+  .faq {
+    padding-top: 150px;
+  }
+
+  .faq h2 {
+    max-width: 850px;
+    margin: 0 0 48px;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 4.6vw, 4.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.06em;
+    text-wrap: balance;
+  }
+
+  .faq dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px clamp(32px, 6vw, 88px);
+    margin: 0;
+  }
+
+  .faq dt {
+    color: var(--text);
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .faq dd {
+    margin: 10px 0 0;
+    color: var(--text-muted);
+    line-height: 1.68;
+  }
+
   .final-cta {
     padding-top: 150px;
     padding-bottom: 130px;
@@ -499,7 +653,7 @@
       padding-bottom: 58px;
     }
 
-    h1 {
+    .wordmark {
       font-size: clamp(3.5rem, 18vw, 5.2rem);
       letter-spacing: -0.075em;
     }
@@ -584,6 +738,19 @@
       width: min(175px, 50%);
       border-width: 5px;
       border-radius: 30px;
+    }
+
+    .faq {
+      padding-top: 84px;
+    }
+
+    .faq h2 {
+      margin-bottom: 32px;
+    }
+
+    .faq dl {
+      grid-template-columns: 1fr;
+      gap: 26px;
     }
 
     .final-cta {

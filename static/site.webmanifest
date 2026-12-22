@@ -1,7 +1,7 @@
 {
   "name": "Readimus",
   "short_name": "Readimus",
-  "description": "Your reading life in one place. A social reading app to track books, share reviews, and connect with readers.",
+  "description": "Track the books you read, keep a reading journal, build a reading streak and see what your friends read. No ads. For iPhone and Android.",
   "lang": "en",
   "start_url": "/",
   "scope": "/",
